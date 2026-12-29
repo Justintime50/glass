@@ -16,9 +16,6 @@ class CommentController extends Controller
 {
     /**
      * Show all the blog's comments on one page.
-     *
-     * @param Request $request
-     * @return View
      */
     public function showComments(Request $request): View
     {
@@ -30,9 +27,6 @@ class CommentController extends Controller
 
     /**
      * Create a comment on a post.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function create(Request $request): RedirectResponse
     {
@@ -65,10 +59,6 @@ class CommentController extends Controller
 
     /**
      * Delete a comment.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function delete(Request $request, int $id): RedirectResponse
     {

@@ -19,10 +19,8 @@ class CategoryControllerTest extends TestCase
 
     /**
      * Tests that we create a category correctly.
-     *
-     * @return void
      */
-    public function testCreate()
+    public function testCreate(): void
     {
         $request = Request::create('/categories', 'POST', [
             'category' => 'new category'
@@ -36,10 +34,8 @@ class CategoryControllerTest extends TestCase
 
     /**
      * Tests that we re-enable a soft-deleted category correctly.
-     *
-     * @return void
      */
-    public function testReenableSoftDeleted()
+    public function testReenableSoftDeleted(): void
     {
         $category = Category::factory(['category' => 'existing category'])->create();
 
@@ -59,10 +55,8 @@ class CategoryControllerTest extends TestCase
 
     /**
      * Tests that we can update a category correctly.
-     *
-     * @return void
      */
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $category = Category::factory()->create();
 
@@ -78,10 +72,8 @@ class CategoryControllerTest extends TestCase
 
     /**
      * Tests that we can delete a category correctly.
-     *
-     * @return void
      */
-    public function testDelete()
+    public function testDelete(): void
     {
         $category = Category::factory(['category' => 'deleted category'])->create();
 

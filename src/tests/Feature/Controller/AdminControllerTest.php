@@ -21,10 +21,8 @@ class AdminControllerTest extends TestCase
 
     /**
      * Tests that we return the admin page and data correctly.
-     *
-     * @return void
      */
-    public function testShowAdminDashboard()
+    public function testShowAdminDashboard(): void
     {
         Category::factory()->create();
         Post::factory()->create();
@@ -42,10 +40,8 @@ class AdminControllerTest extends TestCase
 
     /**
      * Tests that we can update settings correctly.
-     *
-     * @return void
      */
-    public function testUpdateSettings()
+    public function testUpdateSettings(): void
     {
         $request = Request::create('/settings', 'PATCH', [
             'title' => 'new title',
@@ -63,10 +59,8 @@ class AdminControllerTest extends TestCase
 
     /**
      * Tests that we can update a user's role correctly.
-     *
-     * @return void
      */
-    public function testUpdateUserRole()
+    public function testUpdateUserRole(): void
     {
         $user = User::factory()->create(['role' => 2]);
         $this->actingAs(User::find(1));

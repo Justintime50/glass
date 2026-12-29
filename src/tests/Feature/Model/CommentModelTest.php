@@ -14,10 +14,8 @@ class CommentModelTest extends TestCase
 
     /**
      * Tests Comment relationships are setup correctly.
-     *
-     * @return void
      */
-    public function testCommentRelationships()
+    public function testCommentRelationships(): void
     {
         // Seed necessary records for factory
         Post::factory()->create();

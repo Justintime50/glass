@@ -13,10 +13,8 @@ class UserModelTest extends TestCase
 
     /**
      * Tests User relationships are setup correctly.
-     *
-     * @return void
      */
-    public function testUserRelationships()
+    public function testUserRelationships(): void
     {
         $user = User::find(1);
         $image = Image::factory()->create();

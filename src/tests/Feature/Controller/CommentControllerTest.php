@@ -21,10 +21,8 @@ class CommentControllerTest extends TestCase
 
     /**
      * Tests that we return the admin page and data correctly.
-     *
-     * @return void
      */
-    public function testShowComments()
+    public function testShowComments(): void
     {
         $post = Post::factory()->create();
         Comment::factory(['post_id' => $post->id])->create();
@@ -39,10 +37,8 @@ class CommentControllerTest extends TestCase
 
     /**
      * Tests that we create a comment correctly.
-     *
-     * @return void
      */
-    public function testCreate()
+    public function testCreate(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);
@@ -61,10 +57,8 @@ class CommentControllerTest extends TestCase
 
     /**
      * Tests that we can delete a comment correctly.
-     *
-     * @return void
      */
-    public function testDelete()
+    public function testDelete(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);

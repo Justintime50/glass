@@ -14,9 +14,6 @@ class AdminController extends Controller
 {
     /**
      * Show the admin page including users, settings, posts, and categories.
-     *
-     * @param Request $request
-     * @return View
      */
     public function showAdminDashboard(Request $request): View
     {
@@ -33,9 +30,6 @@ class AdminController extends Controller
 
     /**
      * Update the settings of the blog.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function updateSettings(Request $request): RedirectResponse
     {
@@ -58,10 +52,6 @@ class AdminController extends Controller
 
     /**
      * Update a user's role (eg: switch someone from a user to an admin)
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function updateUserRole(Request $request, int $id): RedirectResponse
     {

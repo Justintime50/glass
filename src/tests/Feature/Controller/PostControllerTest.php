@@ -22,10 +22,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return the posts page and data correctly.
-     *
-     * @return void
      */
-    public function testShowPosts()
+    public function testShowPosts(): void
     {
         $category = Category::factory()->create();
         Post::factory(['category_id' => $category->id])->create();
@@ -42,10 +40,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return the posts page and data correctly when filtering by category.
-     *
-     * @return void
      */
-    public function testShowPostsByCategory()
+    public function testShowPostsByCategory(): void
     {
         $category = Category::factory()->create();
         Post::factory(['category_id' => $category->id])->create();
@@ -63,10 +59,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return the posts page and data correctly when filtering by user.
-     *
-     * @return void
      */
-    public function testShowPostsByUser()
+    public function testShowPostsByUser(): void
     {
         $user = User::find(1);
         Post::factory(['user_id' => $user->id])->create();
@@ -84,10 +78,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return a single post page and data correctly.
-     *
-     * @return void
      */
-    public function testShowPost()
+    public function testShowPost(): void
     {
         $authorUser = User::find(1);
         $post = Post::factory([
@@ -107,10 +99,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return a single post page that is unpublished for admins to see.
-     *
-     * @return void
      */
-    public function testShowPostAdmin()
+    public function testShowPostAdmin(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);
@@ -131,10 +121,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return the create post page and data correctly.
-     *
-     * @return void
      */
-    public function testShowCreatePage()
+    public function testShowCreatePage(): void
     {
         Category::factory()->create();
 
@@ -148,10 +136,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we return the create post page and data correctly.
-     *
-     * @return void
      */
-    public function testShowEditPage()
+    public function testShowEditPage(): void
     {
         $authorUser = User::find(1);
         $post = Post::factory()->create();
@@ -168,10 +154,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we create a post correctly.
-     *
-     * @return void
      */
-    public function testCreate()
+    public function testCreate(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);
@@ -193,10 +177,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we update a post correctly.
-     *
-     * @return void
      */
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);
@@ -219,10 +201,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we can delete a post correctly.
-     *
-     * @return void
      */
-    public function testDelete()
+    public function testDelete(): void
     {
         $post = Post::factory(['post' => 'deleted post'])->create();
 
@@ -236,10 +216,8 @@ class PostControllerTest extends TestCase
 
     /**
      * Tests that we generate the reading time correctly.
-     *
-     * @return void
      */
-    public function testGenerateReadingTime()
+    public function testGenerateReadingTime(): void
     {
         $post = Post::factory()->create();
 

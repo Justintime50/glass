@@ -9,10 +9,8 @@ class PostsTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
-     *
-     * @return void
      */
-    public function run()
+    public function run(): void
     {
         Post::factory()
             ->hasComments(5)

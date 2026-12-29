@@ -23,10 +23,8 @@ class UserControllerTest extends TestCase
 
     /**
      * Tests that we return the admin page and data correctly.
-     *
-     * @return void
      */
-    public function testShowProfile()
+    public function testShowProfile(): void
     {
         $request = Request::create('/profile', 'GET');
         self::$controller->showProfile($request);
@@ -36,10 +34,8 @@ class UserControllerTest extends TestCase
 
     /**
      * Tests that we update a user correctly.
-     *
-     * @return void
      */
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);
@@ -58,10 +54,8 @@ class UserControllerTest extends TestCase
 
     /**
      * Tests that we update a password correctly.
-     *
-     * @return void
      */
-    public function testUpdatePassword()
+    public function testUpdatePassword(): void
     {
         $authedUser = User::find(1);
         $this->actingAs($authedUser);
@@ -83,10 +77,8 @@ class UserControllerTest extends TestCase
 
     /**
      * Tests that we can update a profile picture correctly.
-     *
-     * @return void
      */
-    public function testUpdateProfilePic()
+    public function testUpdateProfilePic(): void
     {
         Storage::fake('local');
 
@@ -104,10 +96,8 @@ class UserControllerTest extends TestCase
 
     /**
      * Tests that we can delete a user correctly.
-     *
-     * @return void
      */
-    public function testDelete()
+    public function testDelete(): void
     {
         $user = User::find(1);
 

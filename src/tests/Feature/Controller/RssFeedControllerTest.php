@@ -19,10 +19,8 @@ class RssFeedControllerTest extends TestCase
 
     /**
      * Tests that we return the RSS feed correctly.
-     *
-     * @return void
      */
-    public function testFeed()
+    public function testFeed(): void
     {
         Post::factory()->create();
 

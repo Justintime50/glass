@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -18,9 +19,6 @@ class PostController extends Controller
 {
     /**
      * Show all of the blog's posts (paginated).
-     *
-     * @param Request $request
-     * @return View
      */
     public function showPosts(Request $request): View
     {
@@ -40,10 +38,6 @@ class PostController extends Controller
 
     /**
      * Show the "posts" page and filter by category.
-     *
-     * @param Request $request
-     * @param string $category
-     * @return View
      */
     public function showPostsByCategory(Request $request, string $category): View
     {
@@ -65,10 +59,6 @@ class PostController extends Controller
 
     /**
      * Show the "posts" page and filter by author (user).
-     *
-     * @param Request $request
-     * @param string $user
-     * @return View
      */
     public function showPostsByUser(Request $request, string $user): View
     {
@@ -93,11 +83,6 @@ class PostController extends Controller
      *
      * The page will be viewable regardless of published status for admins and only
      * viewable if published for normal users.
-     *
-     * @param Request $request
-     * @param string $user
-     * @param string $slug
-     * @return View
      */
     public function showPost(Request $request, string $user, string $slug): View
     {
@@ -119,9 +104,6 @@ class PostController extends Controller
 
     /**
      * Show the "create post" page.
-     *
-     * @param Request $request
-     * @return View
      */
     public function showCreatePage(Request $request): View
     {
@@ -136,11 +118,6 @@ class PostController extends Controller
 
     /**
      * Show the "edit post" page.
-     *
-     * @param Request $request
-     * @param string $user
-     * @param string $slug
-     * @return View
      */
     public function showEditPage(Request $request, string $user, string $slug): View
     {
@@ -160,9 +137,6 @@ class PostController extends Controller
      * Create a new post.
      *
      * Only admins can create posts.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function create(Request $request): RedirectResponse
     {
@@ -173,7 +147,7 @@ class PostController extends Controller
             'slug' => [
                 'required',
                 'alpha_dash:ascii',
-                Rule::unique('posts')->ignore($post->id)->where(function ($query) {
+                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query): Builder {
                     return $query->where('user_id', Auth::user()->id);
                 })
             ],
@@ -200,10 +174,6 @@ class PostController extends Controller
 
     /**
      * Update a post.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function update(Request $request, int $id): RedirectResponse
     {
@@ -214,7 +184,7 @@ class PostController extends Controller
             'slug' => [
                 'required',
                 'alpha_dash:ascii',
-                Rule::unique('posts')->ignore($post->id)->where(function ($query) {
+                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query): Builder {
                     return $query->where('user_id', Auth::user()->id);
                 })
             ],
@@ -241,10 +211,6 @@ class PostController extends Controller
 
     /**
      * Delete a post, its image, and its associated comments.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
@@ -265,9 +231,6 @@ class PostController extends Controller
 
     /**
      * Generate reading time for an article.
-     *
-     * @param Post $post
-     * @return int
      */
     public static function generateReadingTime(Post $post): int
     {

@@ -14,10 +14,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we get the image asset path correctly.
-     *
-     * @return void
      */
-    public function testGetImageAssetPath()
+    public function testGetImageAssetPath(): void
     {
         $assetPath = self::$controller->getImageAssetPath(ImageController::$postImagesSubdirectory, 'mock-image.png');
 
@@ -26,10 +24,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we get the public image path correctly.
-     *
-     * @return void
      */
-    public function testGetImagePublicPath()
+    public function testGetImagePublicPath(): void
     {
         $assetPath = self::$controller->getImagePublicPath(ImageController::$postImagesSubdirectory, 'mock-image.png');
 

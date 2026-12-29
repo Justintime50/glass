@@ -18,8 +18,6 @@ class UserController extends Controller
 {
     /**
      * Return the profile page.
-     *
-     * @return View
      */
     public function showProfile(): View
     {
@@ -28,9 +26,6 @@ class UserController extends Controller
 
     /**
      * Update a user profile.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function update(Request $request): RedirectResponse
     {
@@ -50,9 +45,6 @@ class UserController extends Controller
 
     /**
      * Logic to update the user's password.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function updatePassword(Request $request): RedirectResponse
     {
@@ -75,9 +67,6 @@ class UserController extends Controller
      * 1. Store the image on disk
      * 2. Make an entry of the image filename in the images table
      * 3. Associate the new image to the user
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function updateProfilePic(Request $request): RedirectResponse
     {
@@ -123,10 +112,6 @@ class UserController extends Controller
 
     /**
      * Delete a user profile (account).
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function delete(Request $request, int $id): RedirectResponse
     {

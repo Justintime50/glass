@@ -15,10 +15,8 @@ class PostModelTest extends TestCase
 
     /**
      * Tests Post relationships are setup correctly.
-     *
-     * @return void
      */
-    public function testPostRelationships()
+    public function testPostRelationships(): void
     {
         $image = Image::factory()->create();
         $post = Post::factory(['image_id' => $image->id])->create();

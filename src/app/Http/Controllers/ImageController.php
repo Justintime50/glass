@@ -8,6 +8,7 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Image as ImageFacade;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,9 +23,6 @@ class ImageController extends Controller
      * Show the image gallery.
      *
      * Images will have a unique ID associated with them which can be referenced to show the images in posts.
-     *
-     * @param Request $request
-     * @return View
      */
     public function showImagesPage(Request $request): View
     {
@@ -37,9 +35,6 @@ class ImageController extends Controller
 
     /**
      * Upload an image to local storage.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function uploadPostImage(Request $request): RedirectResponse
     {
@@ -79,10 +74,6 @@ class ImageController extends Controller
 
     /**
      * Delete an image.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function deletePostImage(Request $request, int $id): RedirectResponse
     {
@@ -118,9 +109,8 @@ class ImageController extends Controller
      * Sanitizes an image filename.
      *
      * @param \Illuminate\Http\UploadedFile|\Illuminate\Http\UploadedFile[]|array|null $file
-     * @return string
      */
-    public static function sanitizeImageFilename($file): string
+    public static function sanitizeImageFilename(UploadedFile|array|null $file): string
     {
         $filename = preg_replace('/[^A-Za-z0-9\-\_]/', '', $file->getClientOriginalName());
         $fileExtension = $file->getClientOriginalExtension();
@@ -131,10 +121,6 @@ class ImageController extends Controller
 
     /**
      * Gets the image asset path for a post.
-     *
-     * @param ?string $subdirectory
-     * @param ?string $imageName
-     * @return string|null
      */
     public static function getImageAssetPath(?string $subdirectory, ?string $imageName): string|null
     {
@@ -153,10 +139,6 @@ class ImageController extends Controller
 
     /**
      * Gets the public image path for a post.
-     *
-     * @param ?string $subdirectory
-     * @param ?string $imageName
-     * @return string|null
      */
     public static function getImagePublicPath(?string $subdirectory, ?string $imageName): string|null
     {

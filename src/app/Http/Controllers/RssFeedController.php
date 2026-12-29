@@ -10,8 +10,6 @@ class RssFeedController extends Controller
 {
     /**
      * Return an RSS feed of the most recent posts.
-     *
-     * @return Response
      */
     public function getFeed(Request $request): Response
     {

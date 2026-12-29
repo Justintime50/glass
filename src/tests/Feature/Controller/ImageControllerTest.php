@@ -21,10 +21,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we return the images page and data correctly.
-     *
-     * @return void
      */
-    public function testShowImages()
+    public function testShowImages(): void
     {
         $request = Request::create('/images', 'GET');
         self::$controller->showImagesPage($request);
@@ -34,10 +32,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we can upload a post image correctly.
-     *
-     * @return void
      */
-    public function testUploadPostImage()
+    public function testUploadPostImage(): void
     {
         Storage::fake('local');
 
@@ -52,10 +48,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we can delete a post image correctly.
-     *
-     * @return void
      */
-    public function testDeletePostImage()
+    public function testDeletePostImage(): void
     {
         Storage::fake('local');
 

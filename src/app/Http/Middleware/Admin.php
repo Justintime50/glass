@@ -10,12 +10,8 @@ class Admin
 {
     /**
      * Handle an incoming request.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \Closure  $next
-     * @return mixed
      */
-    public function handle(Request $request, Closure $next)
+    public function handle(Request $request, Closure $next): mixed
     {
         if (!request()->user() || Auth::user()->role != 1) {
             session()->flash('error', 'Access denied.');
