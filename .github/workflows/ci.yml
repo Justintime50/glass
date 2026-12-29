@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-php@v1
         with:
-          php-version: '8.5'
+          php-version: '8.6'
       - name: Setup Docker container
         run: |
           cd src
@@ -19,7 +19,7 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-php@v1
         with:
-          php-version: '8.5'
+          php-version: '8.6'
       - name: Lint project
         run: |
           cd src
@@ -30,7 +30,7 @@ jobs:
     steps:
       - uses: justintime50/composite-actions/bootstrap-php@v1
         with:
-          php-version: '8.5'
+          php-version: '8.6'
       - name: Generate coverage report
         run: |
           cd src

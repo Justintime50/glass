@@ -7,7 +7,7 @@
     ],
     "license": "MIT",
     "require": {
-        "php": "^8.5",
+        "php": "^8.6",
         "anhskohbo/no-captcha": "^3.8",
         "intervention/image": "^4.0",
         "laravel/framework": "^13.0",

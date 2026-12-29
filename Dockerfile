@@ -1,4 +1,4 @@
-FROM justintime50/nginx-php:8.5-38
+FROM justintime50/nginx-php:8.6-39
 
 ARG PROD
 ENV PROD=$PROD

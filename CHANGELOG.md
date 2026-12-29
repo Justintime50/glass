@@ -2,6 +2,7 @@
 
 ## v4.3.2 (2026-12-29)
 
+- Bumps Docker image to `justintime50/nginx-php:8.6-39` and requires PHP 8.6
 - Fixes updating a user's role from the admin page, which posted to a route that did not exist
 - Fixes the README install steps, which copied a root `.env-example` that does not exist and ran `just setup` outside `src`
 - Fixes typos in comments and docblocks
