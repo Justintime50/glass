@@ -5,6 +5,7 @@ namespace Tests\Feature\Controller;
 use App\Http\Controllers\AdminController;
 use App\Models\Category;
 use App\Models\Post;
+use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Request;
 use Tests\TestCase;
@@ -67,13 +68,15 @@ class AdminControllerTest extends TestCase
      */
     public function testUpdateUserRole()
     {
-        $request = Request::create('/settings', 'PATCH', [
+        $user = User::factory()->create(['role' => 2]);
+        $this->actingAs(User::find(1));
+
+        $response = $this->patch('/users/' . $user->id . '/role', [
             'role' => 3,
         ]);
-        $response = self::$controller->updateUserRole($request, 1);
 
-        $this->assertDatabaseHas('users', ['role' => 3]);
-        $this->assertEquals('User role updated.', $response->getSession()->get('message'));
+        $this->assertDatabaseHas('users', ['id' => $user->id, 'role' => 3]);
+        $response->assertSessionHas('message', 'User role updated.');
         $this->assertEquals(302, $response->getStatusCode());
     }
 }

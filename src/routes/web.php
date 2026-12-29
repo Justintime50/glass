@@ -23,7 +23,7 @@ Route::get('/posts', [PostController::class, 'showPosts']);
 Route::get('/posts/category/{category}', [PostController::class, 'showPostsByCategory']);
 Route::get('/posts/user/{user}', [PostController::class, 'showPostsByUser']);
 Route::get('/posts/{user}/{slug}', [PostController::class, 'showPost']);
-// Kept for legacy links, should instead us the route prepended with `/posts`
+// Kept for legacy links, should instead use the route prepended with `/posts`
 Route::get('/{user}/{slug}', [PostController::class, 'showPost']);
 Route::get('/feed', [RssFeedController::class, 'getFeed']);
 
@@ -49,7 +49,7 @@ Route::middleware(Admin::class)->group(function () {
     Route::patch('/categories/{id}', [CategoryController::class, 'update']);
     Route::delete('/categories/{id}', [CategoryController::class, 'delete']);
     // User
-    Route::patch('/users/role', [AdminController::class, 'updateUserRole']);
+    Route::patch('/users/{id}/role', [AdminController::class, 'updateUserRole']);
     Route::delete('/users/{id}', [UserController::class, 'delete']);
 });
 
