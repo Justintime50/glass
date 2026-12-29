@@ -11,10 +11,10 @@
         "globals": "^17.4.0",
         "highlight.js": "^11.10",
         "laravel-vite-plugin": "^3.0",
-        "pineapple-library": "^4.0",
+        "pineapple-library": "^5.0.0",
         "sass": "^1.98",
         "trix": "^2.1",
-        "trix-tools": "^0.3.2",
+        "trix-tools": "^0.4.0",
         "vite": "^8.0"
     },
     "devDependencies": {
