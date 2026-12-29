@@ -49,7 +49,7 @@ class ImageController extends Controller
 
         try {
             $file = $request->file('image');
-            $filename = self::sanatizeImageFilename($file);
+            $filename = self::sanitizeImageFilename($file);
             $subdirectory = self::$postImagesSubdirectory;
             $imageContents = ImageFacade::fromUpload($file)->toBytes();
 
@@ -115,12 +115,12 @@ class ImageController extends Controller
     }
 
     /**
-     * Sanatizes an image filename.
+     * Sanitizes an image filename.
      *
      * @param \Illuminate\Http\UploadedFile|\Illuminate\Http\UploadedFile[]|array|null $file
      * @return string
      */
-    public static function sanatizeImageFilename($file): string
+    public static function sanitizeImageFilename($file): string
     {
         $filename = preg_replace('/[^A-Za-z0-9\-\_]/', '', $file->getClientOriginalName());
         $fileExtension = $file->getClientOriginalExtension();

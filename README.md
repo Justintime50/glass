@@ -32,10 +32,10 @@ Glass draws its simplistic design inspiration from [Medium](https://medium.com) 
 
 ```bash
 # Copy the env files, and edit as needed
-cp src/.env-example src/.env && cp .env-example .env
+cp src/.env-example src/.env
 
 # Run the setup script which will bootstrap all the requirements, spin up the service, and migrate the database
-just setup
+cd src && just setup
 ```
 
 ## Usage

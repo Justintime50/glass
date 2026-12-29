@@ -17,7 +17,7 @@ use Illuminate\Validation\Rule;
 class PostController extends Controller
 {
     /**
-     * Show all of the blogs posts (paginated).
+     * Show all of the blog's posts (paginated).
      *
      * @param Request $request
      * @return View

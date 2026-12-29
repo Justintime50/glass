@@ -87,7 +87,7 @@ class UserController extends Controller
 
         try {
             $file = $request->file('image');
-            $filename = ImageController::sanatizeImageFilename($file);
+            $filename = ImageController::sanitizeImageFilename($file);
             $subdirectory = ImageController::$avatarImagesSubdirectory;
             $imageContents = ImageFacade::fromUpload($file)
                 ->resize(150, 150)
