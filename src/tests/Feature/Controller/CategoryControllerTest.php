@@ -12,6 +12,8 @@ class CategoryControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static CategoryController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new CategoryController();
@@ -19,10 +21,8 @@ class CategoryControllerTest extends TestCase
 
     /**
      * Tests that we create a category correctly.
-     *
-     * @return void
      */
-    public function testCreate()
+    public function testCreate(): void
     {
         $request = Request::create('/categories', 'POST', [
             'category' => 'new category'
@@ -30,16 +30,14 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->create($request);
 
         $this->assertDatabaseHas('categories', ['category' => 'new category']);
-        $this->assertEquals('Category created.', $response->getSession()->get('message'));
+        $this->assertEquals('Category created.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
     /**
      * Tests that we re-enable a soft-deleted category correctly.
-     *
-     * @return void
      */
-    public function testReenableSoftDeleted()
+    public function testReenableSoftDeleted(): void
     {
         $category = Category::factory(['category' => 'existing category'])->create();
 
@@ -53,16 +51,14 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->create($request);
 
         $this->assertNotSoftDeleted('categories', ['category' => 'existing category']);
-        $this->assertEquals('Category created.', $response->getSession()->get('message'));
+        $this->assertEquals('Category created.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
     /**
      * Tests that we can update a category correctly.
-     *
-     * @return void
      */
-    public function testUpdate()
+    public function testUpdate(): void
     {
         $category = Category::factory()->create();
 
@@ -72,16 +68,14 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->update($request, $category->id);
 
         $this->assertDatabaseHas('categories', ['category' => 'updated category']);
-        $this->assertEquals('Category updated.', $response->getSession()->get('message'));
+        $this->assertEquals('Category updated.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
     /**
      * Tests that we can delete a category correctly.
-     *
-     * @return void
      */
-    public function testDelete()
+    public function testDelete(): void
     {
         $category = Category::factory(['category' => 'deleted category'])->create();
 
@@ -89,7 +83,7 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->delete($request, $category->id);
 
         $this->assertSoftDeleted('categories', ['category' => 'deleted category']);
-        $this->assertEquals('Category deleted.', $response->getSession()->get('message'));
+        $this->assertEquals('Category deleted.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 }

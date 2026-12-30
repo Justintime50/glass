@@ -14,6 +14,8 @@ class CommentControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static CommentController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new CommentController();
@@ -21,10 +23,8 @@ class CommentControllerTest extends TestCase
 
     /**
      * Tests that we return the admin page and data correctly.
-     *
-     * @return void
      */
-    public function testShowComments()
+    public function testShowComments(): void
     {
         $post = Post::factory()->create();
         Comment::factory(['post_id' => $post->id])->create();
@@ -39,12 +39,10 @@ class CommentControllerTest extends TestCase
 
     /**
      * Tests that we create a comment correctly.
-     *
-     * @return void
      */
-    public function testCreate()
+    public function testCreate(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
         $post = Post::factory()->create();
 
@@ -55,18 +53,16 @@ class CommentControllerTest extends TestCase
         $response = self::$controller->create($request);
 
         $this->assertDatabaseHas('comments', ['comment' => 'new comment']);
-        $this->assertEquals('Comment created.', $response->getSession()->get('message'));
+        $this->assertEquals('Comment created.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
     /**
      * Tests that we can delete a comment correctly.
-     *
-     * @return void
      */
-    public function testDelete()
+    public function testDelete(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
         $post = Post::factory()->create();
         $comment = Comment::factory([
@@ -78,7 +74,7 @@ class CommentControllerTest extends TestCase
         $response = self::$controller->delete($request, $comment->id);
 
         $this->assertSoftDeleted('comments', ['comment' => 'deleted comment']);
-        $this->assertEquals('Comment deleted.', $response->getSession()->get('message'));
+        $this->assertEquals('Comment deleted.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 }

@@ -5,7 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Setettings are the main configuration of the blog.
+ * Settings are the main configuration of the blog.
  *
  * @property int $id
  * @property string $title

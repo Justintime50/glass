@@ -8,12 +8,10 @@ class Posts extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('posts', function (Blueprint $table) {
+        Schema::create('posts', function (Blueprint $table): void {
             $table->bigIncrements('id');
             $table->string('title');
             $table->string('slug')->unique();
@@ -29,10 +27,8 @@ class Posts extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         // Only up migrations are allowed
     }

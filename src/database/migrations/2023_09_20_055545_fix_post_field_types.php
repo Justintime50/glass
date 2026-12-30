@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('posts', function (Blueprint $table) {
+        Schema::table('posts', function (Blueprint $table): void {
             $table->integer('category_id')->nullable()->change();
             $table->string('keywords')->nullable()->change();
             $table->mediumText('post')->change();

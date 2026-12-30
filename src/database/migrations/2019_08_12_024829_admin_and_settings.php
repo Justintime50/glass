@@ -8,12 +8,10 @@ class AdminAndSettings extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('settings', function (Blueprint $table) {
+        Schema::create('settings', function (Blueprint $table): void {
             $table->bigIncrements('id');
             $table->string('title');
             $table->integer('theme'); # theme selected with an ID
@@ -22,7 +20,7 @@ class AdminAndSettings extends Migration
             $table->softDeletes();
         });
 
-        Schema::create('categories', function (Blueprint $table) {
+        Schema::create('categories', function (Blueprint $table): void {
             $table->bigIncrements('id');
             $table->integer('user_id');
             $table->string('category');
@@ -30,7 +28,7 @@ class AdminAndSettings extends Migration
             $table->softDeletes();
         });
 
-        Schema::table('users', function (Blueprint $table) {
+        Schema::table('users', function (Blueprint $table): void {
             $table->text('bio')->nullable();
             $table->integer('profile_pic_id')->nullable();
             $table->integer('role');
@@ -39,10 +37,8 @@ class AdminAndSettings extends Migration
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         // Only up migrations are allowed
     }

@@ -14,6 +14,8 @@ class ImageControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static ImageController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new ImageController();
@@ -21,10 +23,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we return the images page and data correctly.
-     *
-     * @return void
      */
-    public function testShowImages()
+    public function testShowImages(): void
     {
         $request = Request::create('/images', 'GET');
         self::$controller->showImagesPage($request);
@@ -34,10 +34,8 @@ class ImageControllerTest extends TestCase
 
     /**
      * Tests that we can upload a post image correctly.
-     *
-     * @return void
      */
-    public function testUploadPostImage()
+    public function testUploadPostImage(): void
     {
         Storage::fake('local');
 
@@ -46,16 +44,14 @@ class ImageControllerTest extends TestCase
         ]);
         $response = self::$controller->uploadPostImage($request);
 
-        $this->assertEquals('Image uploaded successfully.', $response->getSession()->get('message'));
+        $this->assertEquals('Image uploaded successfully.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
     /**
      * Tests that we can delete a post image correctly.
-     *
-     * @return void
      */
-    public function testDeletePostImage()
+    public function testDeletePostImage(): void
     {
         Storage::fake('local');
 
@@ -64,12 +60,12 @@ class ImageControllerTest extends TestCase
         ]);
         $response = self::$controller->uploadPostImage($request);
 
-        $image = Image::find(1);
+        $image = Image::findOrFail(1);
 
         $request = Request::create("/images/$image->id", 'DELETE');
         $response = self::$controller->deletePostImage($request, $image->id);
 
-        $this->assertEquals('Image deleted.', $response->getSession()->get('message'));
+        $this->assertEquals('Image deleted.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 }

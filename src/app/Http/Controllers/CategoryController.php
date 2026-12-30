@@ -10,9 +10,6 @@ class CategoryController extends Controller
 {
     /**
      * Create a new category.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function create(Request $request): RedirectResponse
     {
@@ -37,10 +34,6 @@ class CategoryController extends Controller
 
     /**
      * Update a category.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function update(Request $request, int $id): RedirectResponse
     {
@@ -48,7 +41,7 @@ class CategoryController extends Controller
             'category' => 'required|string',
         ]);
 
-        $category = Category::find($id);
+        $category = Category::findOrFail($id);
         $category->category = $request->input('category');
         $category->save();
 
@@ -58,14 +51,10 @@ class CategoryController extends Controller
 
     /**
      * Delete a category.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
-        Category::find($id)->delete();
+        Category::findOrFail($id)->delete();
 
         session()->flash('message', 'Category deleted.');
         return redirect()->back();

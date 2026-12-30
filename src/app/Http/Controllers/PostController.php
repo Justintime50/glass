@@ -9,6 +9,7 @@ use App\Models\Post;
 use App\Models\User;
 use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -17,10 +18,7 @@ use Illuminate\Validation\Rule;
 class PostController extends Controller
 {
     /**
-     * Show all of the blogs posts (paginated).
-     *
-     * @param Request $request
-     * @return View
+     * Show all of the blog's posts (paginated).
      */
     public function showPosts(Request $request): View
     {
@@ -40,10 +38,6 @@ class PostController extends Controller
 
     /**
      * Show the "posts" page and filter by category.
-     *
-     * @param Request $request
-     * @param string $category
-     * @return View
      */
     public function showPostsByCategory(Request $request, string $category): View
     {
@@ -65,10 +59,6 @@ class PostController extends Controller
 
     /**
      * Show the "posts" page and filter by author (user).
-     *
-     * @param Request $request
-     * @param string $user
-     * @return View
      */
     public function showPostsByUser(Request $request, string $user): View
     {
@@ -93,11 +83,6 @@ class PostController extends Controller
      *
      * The page will be viewable regardless of published status for admins and only
      * viewable if published for normal users.
-     *
-     * @param Request $request
-     * @param string $user
-     * @param string $slug
-     * @return View
      */
     public function showPost(Request $request, string $user, string $slug): View
     {
@@ -119,9 +104,6 @@ class PostController extends Controller
 
     /**
      * Show the "create post" page.
-     *
-     * @param Request $request
-     * @return View
      */
     public function showCreatePage(Request $request): View
     {
@@ -136,11 +118,6 @@ class PostController extends Controller
 
     /**
      * Show the "edit post" page.
-     *
-     * @param Request $request
-     * @param string $user
-     * @param string $slug
-     * @return View
      */
     public function showEditPage(Request $request, string $user, string $slug): View
     {
@@ -160,12 +137,14 @@ class PostController extends Controller
      * Create a new post.
      *
      * Only admins can create posts.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function create(Request $request): RedirectResponse
     {
+        $user = Auth::user();
+        if (!$user instanceof User) {
+            abort(401);
+        }
+
         $post = new Post();
 
         $request->validate([
@@ -173,8 +152,8 @@ class PostController extends Controller
             'slug' => [
                 'required',
                 'alpha_dash:ascii',
-                Rule::unique('posts')->ignore($post->id)->where(function ($query) {
-                    return $query->where('user_id', Auth::user()->id);
+                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query) use ($user): Builder {
+                    return $query->where('user_id', $user->id);
                 })
             ],
             'keywords' => 'nullable|string',
@@ -191,7 +170,7 @@ class PostController extends Controller
         $post->keywords = $request->input('keywords');
         $post->category_id = $request->input('category_id');
         $post->post = $request->input('post');
-        $post->user_id = Auth::user()->id;
+        $post->user_id = $user->id;
         $post->save();
 
         session()->flash('message', 'Post created.');
@@ -200,22 +179,23 @@ class PostController extends Controller
 
     /**
      * Update a post.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function update(Request $request, int $id): RedirectResponse
     {
-        $post = Post::find($id);
+        $user = Auth::user();
+        if (!$user instanceof User) {
+            abort(401);
+        }
+
+        $post = Post::findOrFail($id);
 
         $request->validate([
             'title'         => 'required|string',
             'slug' => [
                 'required',
                 'alpha_dash:ascii',
-                Rule::unique('posts')->ignore($post->id)->where(function ($query) {
-                    return $query->where('user_id', Auth::user()->id);
+                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query) use ($user): Builder {
+                    return $query->where('user_id', $user->id);
                 })
             ],
             'keywords' => 'nullable|string',
@@ -241,18 +221,17 @@ class PostController extends Controller
 
     /**
      * Delete a post, its image, and its associated comments.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
-        $post = Post::find($id);
+        $post = Post::findOrFail($id);
         $post->comments()->delete();
         try {
             $image = Image::findOrFail($post->image_id);
-            unlink(ImageController::getImagePublicPath($image->subdirectory, $image->filename));
+            $localPath = ImageController::getImagePublicPath($image->subdirectory, $image->filename);
+            if ($localPath !== null) {
+                unlink($localPath);
+            }
             $image->delete();
         } catch (ModelNotFoundException $e) {
             // Don't delete an image that doesn't exist
@@ -265,9 +244,6 @@ class PostController extends Controller
 
     /**
      * Generate reading time for an article.
-     *
-     * @param Post $post
-     * @return int
      */
     public static function generateReadingTime(Post $post): int
     {

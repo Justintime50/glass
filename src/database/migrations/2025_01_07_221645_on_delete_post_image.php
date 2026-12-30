@@ -14,7 +14,7 @@ return new class extends Migration
     {
         // Don't worry about foreign key constraints for tests
         if (DB::getDriverName() !== 'sqlite') {
-            Schema::table('posts', function (Blueprint $table) {
+            Schema::table('posts', function (Blueprint $table): void {
                 $table->dropForeign('posts_image_id_foreign');
                 $table->foreign('image_id')->references('id')->on('images')->onDelete('set null');
             });

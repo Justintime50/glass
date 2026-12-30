@@ -7,7 +7,7 @@ use Illuminate\View\View;
 
 class SettingsComposer
 {
-    public function compose(View $view)
+    public function compose(View $view): void
     {
         $settings = Setting::first();
         $view->with('settings', $settings);

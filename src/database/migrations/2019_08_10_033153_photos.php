@@ -8,12 +8,10 @@ class Photos extends Migration
 {
     /**
      * Run the migrations.
-     *
-     * @return void
      */
-    public function up()
+    public function up(): void
     {
-        Schema::create('photos', function (Blueprint $table) {
+        Schema::create('photos', function (Blueprint $table): void {
             $table->bigIncrements('id');
             $table->integer('user_id');
             $table->integer('post_id');
@@ -22,17 +20,15 @@ class Photos extends Migration
             $table->softDeletes();
         });
 
-        Schema::table('posts', function (Blueprint $table) {
+        Schema::table('posts', function (Blueprint $table): void {
             $table->string('banner_image_url')->nullable();
         });
     }
 
     /**
      * Reverse the migrations.
-     *
-     * @return void
      */
-    public function down()
+    public function down(): void
     {
         // Only up migrations are allowed
     }

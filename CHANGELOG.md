@@ -1,5 +1,16 @@
 # CHANGELOG
 
+## v5.0.0 (2026-12-29)
+
+- BREAKING: Drops PHP 8.5 support; requires PHP `^8.6` and bumps Docker image to `justintime50/nginx-php:8.6-40`
+- Fixes updating a user's role from the admin page, which posted to a route that did not exist
+- Fixes the README install steps, which copied a root `.env-example` that does not exist and ran `just setup` outside `src`
+- Fixes typos in comments and docblocks
+- Updates Pineapple to v5 and trix-tools to v0.4
+- Updates PHPUnit to v13, `@sindresorhus/slugify` to v4, stylelint to v18, and `stylelint-config-standard` to v41
+- Raises PHPStan from level 5 to level 8
+- Bumps NPM and Composer deps, including fixes for known security advisories
+
 ## v4.3.1 (2026-10-21)
 
 - Bumps PHP to patch critical vulnerabilities:

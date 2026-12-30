@@ -8,23 +8,21 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Image as ImageFacade;
 use Illuminate\Support\Facades\Storage;
 
 class ImageController extends Controller
 {
-    public static $defaultBannerImage = 'pics/banner.jpg';
-    public static $postImagesSubdirectory = 'posts';
-    public static $avatarImagesSubdirectory = 'avatars';
-    public static $imagesDir = 'images';
+    public static string $defaultBannerImage = 'pics/banner.jpg';
+    public static string $postImagesSubdirectory = 'posts';
+    public static string $avatarImagesSubdirectory = 'avatars';
+    public static string $imagesDir = 'images';
 
     /**
      * Show the image gallery.
      *
      * Images will have a unique ID associated with them which can be referenced to show the images in posts.
-     *
-     * @param Request $request
-     * @return View
      */
     public function showImagesPage(Request $request): View
     {
@@ -37,9 +35,6 @@ class ImageController extends Controller
 
     /**
      * Upload an image to local storage.
-     *
-     * @param Request $request
-     * @return RedirectResponse
      */
     public function uploadPostImage(Request $request): RedirectResponse
     {
@@ -49,7 +44,10 @@ class ImageController extends Controller
 
         try {
             $file = $request->file('image');
-            $filename = self::sanatizeImageFilename($file);
+            if (!$file instanceof UploadedFile) {
+                throw new Exception('No image file provided.');
+            }
+            $filename = self::sanitizeImageFilename($file);
             $subdirectory = self::$postImagesSubdirectory;
             $imageContents = ImageFacade::fromUpload($file)->toBytes();
 
@@ -61,7 +59,9 @@ class ImageController extends Controller
                 Storage::disk('s3')->put($s3Path, $imageContents);
             } else {
                 $localPath = self::getImagePublicPath($subdirectory, $filename);
-                file_put_contents($localPath, $imageContents);
+                if ($localPath !== null) {
+                    file_put_contents($localPath, $imageContents);
+                }
             }
 
             $image = new Image();
@@ -79,10 +79,6 @@ class ImageController extends Controller
 
     /**
      * Delete an image.
-     *
-     * @param Request $request
-     * @param int $id
-     * @return RedirectResponse
      */
     public function deletePostImage(Request $request, int $id): RedirectResponse
     {
@@ -102,7 +98,9 @@ class ImageController extends Controller
                 Storage::disk('s3')->delete($s3Path);
             } else {
                 $localPath = self::getImagePublicPath($image->subdirectory, $image->filename);
-                unlink($localPath);
+                if ($localPath !== null) {
+                    unlink($localPath);
+                }
             }
 
             $image->delete();
@@ -115,12 +113,9 @@ class ImageController extends Controller
     }
 
     /**
-     * Sanatizes an image filename.
-     *
-     * @param \Illuminate\Http\UploadedFile|\Illuminate\Http\UploadedFile[]|array|null $file
-     * @return string
+     * Sanitizes an image filename.
      */
-    public static function sanatizeImageFilename($file): string
+    public static function sanitizeImageFilename(UploadedFile $file): string
     {
         $filename = preg_replace('/[^A-Za-z0-9\-\_]/', '', $file->getClientOriginalName());
         $fileExtension = $file->getClientOriginalExtension();
@@ -131,10 +126,6 @@ class ImageController extends Controller
 
     /**
      * Gets the image asset path for a post.
-     *
-     * @param ?string $subdirectory
-     * @param ?string $imageName
-     * @return string|null
      */
     public static function getImageAssetPath(?string $subdirectory, ?string $imageName): string|null
     {
@@ -153,10 +144,6 @@ class ImageController extends Controller
 
     /**
      * Gets the public image path for a post.
-     *
-     * @param ?string $subdirectory
-     * @param ?string $imageName
-     * @return string|null
      */
     public static function getImagePublicPath(?string $subdirectory, ?string $imageName): string|null
     {

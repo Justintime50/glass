@@ -8,19 +8,15 @@ class ViewComposerServiceProvider extends ServiceProvider
 {
     /**
      * Bootstrap services.
-     *
-     * @return void
      */
-    public function boot()
+    public function boot(): void
     {
         view()->composer('*', 'App\Http\ViewComposers\SettingsComposer');
     }
     /**
      * Register services.
-     *
-     * @return void
      */
-    public function register()
+    public function register(): void
     {
         //
     }

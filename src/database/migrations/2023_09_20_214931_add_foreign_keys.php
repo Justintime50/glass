@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('comments', function (Blueprint $table) {
+        Schema::table('comments', function (Blueprint $table): void {
             $table->bigInteger('user_id')->unsigned()->change();
             $table->bigInteger('post_id')->unsigned()->change();
 
@@ -21,7 +21,7 @@ return new class extends Migration
             $table->renameIndex('comments_post_id_index', 'comments_post_id_foreign');
         });
 
-        Schema::table('posts', function (Blueprint $table) {
+        Schema::table('posts', function (Blueprint $table): void {
             $table->bigInteger('user_id')->unsigned()->change();
             $table->bigInteger('category_id')->unsigned()->nullable()->change();
 
