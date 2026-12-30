@@ -15,6 +15,8 @@ class PostControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static PostController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new PostController();
@@ -62,7 +64,7 @@ class PostControllerTest extends TestCase
      */
     public function testShowPostsByUser(): void
     {
-        $user = User::find(1);
+        $user = User::findOrFail(1);
         Post::factory(['user_id' => $user->id])->create();
 
         $request = Request::create("/posts/user/$user->name", 'GET');
@@ -81,7 +83,7 @@ class PostControllerTest extends TestCase
      */
     public function testShowPost(): void
     {
-        $authorUser = User::find(1);
+        $authorUser = User::findOrFail(1);
         $post = Post::factory([
             'user_id' => $authorUser->id,
             'published' => 1,
@@ -102,7 +104,7 @@ class PostControllerTest extends TestCase
      */
     public function testShowPostAdmin(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
         $post = Post::factory([
             'user_id' => $authedUser->id,
@@ -139,7 +141,7 @@ class PostControllerTest extends TestCase
      */
     public function testShowEditPage(): void
     {
-        $authorUser = User::find(1);
+        $authorUser = User::findOrFail(1);
         $post = Post::factory()->create();
         Category::factory()->create();
 
@@ -157,7 +159,7 @@ class PostControllerTest extends TestCase
      */
     public function testCreate(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
 
         $request = Request::create('/posts', 'POST', [
@@ -171,7 +173,7 @@ class PostControllerTest extends TestCase
         $response = self::$controller->create($request);
 
         $this->assertDatabaseHas('posts', ['post' => 'mock content here']);
-        $this->assertEquals('Post created.', $response->getSession()->get('message'));
+        $this->assertEquals('Post created.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -180,7 +182,7 @@ class PostControllerTest extends TestCase
      */
     public function testUpdate(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
         $post = Post::factory()->create();
 
@@ -195,7 +197,7 @@ class PostControllerTest extends TestCase
         $response = self::$controller->update($request, $post->id);
 
         $this->assertDatabaseHas('posts', ['post' => 'mock content here']);
-        $this->assertEquals('Post updated.', $response->getSession()->get('message'));
+        $this->assertEquals('Post updated.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -210,7 +212,7 @@ class PostControllerTest extends TestCase
         $response = self::$controller->delete($request, $post->id);
 
         $this->assertSoftDeleted('posts', ['post' => 'deleted post']);
-        $this->assertEquals('Post deleted.', $response->getSession()->get('message'));
+        $this->assertEquals('Post deleted.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 

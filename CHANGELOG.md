@@ -7,6 +7,8 @@
 - Fixes the README install steps, which copied a root `.env-example` that does not exist and ran `just setup` outside `src`
 - Fixes typos in comments and docblocks
 - Updates Pineapple to v5 and trix-tools to v0.4
+- Updates PHPUnit to v13, `@sindresorhus/slugify` to v4, stylelint to v18, and `stylelint-config-standard` to v41
+- Raises PHPStan from level 5 to level 8
 - Bumps NPM and Composer deps, including fixes for known security advisories
 
 ## v4.3.1 (2026-10-21)

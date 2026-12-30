@@ -140,6 +140,11 @@ class PostController extends Controller
      */
     public function create(Request $request): RedirectResponse
     {
+        $user = Auth::user();
+        if (!$user instanceof User) {
+            abort(401);
+        }
+
         $post = new Post();
 
         $request->validate([
@@ -147,8 +152,8 @@ class PostController extends Controller
             'slug' => [
                 'required',
                 'alpha_dash:ascii',
-                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query): Builder {
-                    return $query->where('user_id', Auth::user()->id);
+                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query) use ($user): Builder {
+                    return $query->where('user_id', $user->id);
                 })
             ],
             'keywords' => 'nullable|string',
@@ -165,7 +170,7 @@ class PostController extends Controller
         $post->keywords = $request->input('keywords');
         $post->category_id = $request->input('category_id');
         $post->post = $request->input('post');
-        $post->user_id = Auth::user()->id;
+        $post->user_id = $user->id;
         $post->save();
 
         session()->flash('message', 'Post created.');
@@ -177,15 +182,20 @@ class PostController extends Controller
      */
     public function update(Request $request, int $id): RedirectResponse
     {
-        $post = Post::find($id);
+        $user = Auth::user();
+        if (!$user instanceof User) {
+            abort(401);
+        }
+
+        $post = Post::findOrFail($id);
 
         $request->validate([
             'title'         => 'required|string',
             'slug' => [
                 'required',
                 'alpha_dash:ascii',
-                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query): Builder {
-                    return $query->where('user_id', Auth::user()->id);
+                Rule::unique('posts')->ignore($post->id)->where(function (Builder $query) use ($user): Builder {
+                    return $query->where('user_id', $user->id);
                 })
             ],
             'keywords' => 'nullable|string',
@@ -214,11 +224,14 @@ class PostController extends Controller
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
-        $post = Post::find($id);
+        $post = Post::findOrFail($id);
         $post->comments()->delete();
         try {
             $image = Image::findOrFail($post->image_id);
-            unlink(ImageController::getImagePublicPath($image->subdirectory, $image->filename));
+            $localPath = ImageController::getImagePublicPath($image->subdirectory, $image->filename);
+            if ($localPath !== null) {
+                unlink($localPath);
+            }
             $image->delete();
         } catch (ModelNotFoundException $e) {
             // Don't delete an image that doesn't exist

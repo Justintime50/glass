@@ -41,7 +41,7 @@ class CategoryController extends Controller
             'category' => 'required|string',
         ]);
 
-        $category = Category::find($id);
+        $category = Category::findOrFail($id);
         $category->category = $request->input('category');
         $category->save();
 
@@ -54,7 +54,7 @@ class CategoryController extends Controller
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
-        Category::find($id)->delete();
+        Category::findOrFail($id)->delete();
 
         session()->flash('message', 'Category deleted.');
         return redirect()->back();

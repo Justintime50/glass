@@ -34,13 +34,18 @@ class CommentController extends Controller
             'comment' => 'required|string',
         ]);
 
+        $user = Auth::user();
+        if (!$user instanceof User) {
+            abort(401);
+        }
+
         $comment = new Comment();
         $comment->comment = $request->input('comment');
-        $comment->user_id = Auth::user()->id;
+        $comment->user_id = $user->id;
         $comment->post_id = $request->input('post_id');
         $comment->save();
 
-        $settings = Setting::first();
+        $settings = Setting::firstOrFail();
         if ($settings->comments) {
             $admins = User::where('role', '1')->get();
             foreach ($admins as $admin) {
@@ -62,7 +67,7 @@ class CommentController extends Controller
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
-        Comment::find($id)->delete();
+        Comment::findOrFail($id)->delete();
 
         session()->flash('message', 'Comment deleted.');
         return redirect()->back();

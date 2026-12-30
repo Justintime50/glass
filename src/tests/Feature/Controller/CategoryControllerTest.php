@@ -12,6 +12,8 @@ class CategoryControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static CategoryController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new CategoryController();
@@ -28,7 +30,7 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->create($request);
 
         $this->assertDatabaseHas('categories', ['category' => 'new category']);
-        $this->assertEquals('Category created.', $response->getSession()->get('message'));
+        $this->assertEquals('Category created.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -49,7 +51,7 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->create($request);
 
         $this->assertNotSoftDeleted('categories', ['category' => 'existing category']);
-        $this->assertEquals('Category created.', $response->getSession()->get('message'));
+        $this->assertEquals('Category created.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -66,7 +68,7 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->update($request, $category->id);
 
         $this->assertDatabaseHas('categories', ['category' => 'updated category']);
-        $this->assertEquals('Category updated.', $response->getSession()->get('message'));
+        $this->assertEquals('Category updated.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -81,7 +83,7 @@ class CategoryControllerTest extends TestCase
         $response = self::$controller->delete($request, $category->id);
 
         $this->assertSoftDeleted('categories', ['category' => 'deleted category']);
-        $this->assertEquals('Category deleted.', $response->getSession()->get('message'));
+        $this->assertEquals('Category deleted.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 }

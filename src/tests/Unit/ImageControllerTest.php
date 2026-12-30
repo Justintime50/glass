@@ -7,6 +7,8 @@ use Tests\TestCase;
 
 class ImageControllerTest extends TestCase
 {
+    protected static ImageController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new ImageController();
@@ -19,6 +21,7 @@ class ImageControllerTest extends TestCase
     {
         $assetPath = self::$controller->getImageAssetPath(ImageController::$postImagesSubdirectory, 'mock-image.png');
 
+        $this->assertIsString($assetPath);
         $this->assertStringContainsString('storage/images/posts/mock-image.png', $assetPath);
     }
 
@@ -29,6 +32,7 @@ class ImageControllerTest extends TestCase
     {
         $assetPath = self::$controller->getImagePublicPath(ImageController::$postImagesSubdirectory, 'mock-image.png');
 
+        $this->assertIsString($assetPath);
         $this->assertStringContainsString('storage/images/posts/mock-image.png', $assetPath);
     }
 }

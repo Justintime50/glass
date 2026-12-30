@@ -8,6 +8,7 @@ use Exception;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Image as ImageFacade;
@@ -34,7 +35,7 @@ class UserController extends Controller
             'bio'  => 'nullable',
         ]);
 
-        $user = User::where('id', '=', Auth::user()->id)->first();
+        $user = User::findOrFail(Auth::user()?->id);
         $user->name = $request->input('name');
         $user->bio = $request->input('bio');
         $user->save();
@@ -52,7 +53,7 @@ class UserController extends Controller
             'password' => 'required|string|confirmed|min:8',
         ]);
 
-        $user = User::find(auth()->user()->id);
+        $user = User::findOrFail(Auth::user()?->id);
 
         $user->password = Hash::make($request->input('password'));
         $user->save();
@@ -76,6 +77,9 @@ class UserController extends Controller
 
         try {
             $file = $request->file('image');
+            if (!$file instanceof UploadedFile) {
+                throw new Exception('No image file provided.');
+            }
             $filename = ImageController::sanitizeImageFilename($file);
             $subdirectory = ImageController::$avatarImagesSubdirectory;
             $imageContents = ImageFacade::fromUpload($file)
@@ -90,7 +94,9 @@ class UserController extends Controller
                 Storage::disk('s3')->put($s3Path, $imageContents);
             } else {
                 $localPath = ImageController::getImagePublicPath($subdirectory, $filename);
-                file_put_contents($localPath, $imageContents);
+                if ($localPath !== null) {
+                    file_put_contents($localPath, $imageContents);
+                }
             }
 
             $image = new Image();
@@ -98,7 +104,7 @@ class UserController extends Controller
             $image->filename = $filename;
             $image->save();
 
-            $user = User::find(Auth::user()->id);
+            $user = User::findOrFail(Auth::user()?->id);
             $user->image_id = $image->id;
             $user->save();
 
@@ -115,7 +121,7 @@ class UserController extends Controller
      */
     public function delete(Request $request, int $id): RedirectResponse
     {
-        $user = User::find($id);
+        $user = User::findOrFail($id);
         try {
             $image = Image::findOrFail($user->image_id);
             if (config('filesystems.default') === 's3') {
@@ -126,7 +132,9 @@ class UserController extends Controller
                 Storage::disk('s3')->delete($s3Path);
             } else {
                 $localPath = ImageController::getImagePublicPath($image->subdirectory, $image->filename);
-                unlink($localPath);
+                if ($localPath !== null) {
+                    unlink($localPath);
+                }
             }
             $image->delete();
         } catch (ModelNotFoundException) {

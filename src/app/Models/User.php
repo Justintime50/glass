@@ -27,6 +27,7 @@ use Illuminate\Notifications\Notifiable;
  */
 class User extends Authenticatable
 {
+    /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasFactory;
     use Notifiable;
     use SoftDeletes;
@@ -58,6 +59,7 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
     ];
 
+    /** @return HasOne<Image, $this> */
     public function image(): HasOne
     {
         return $this->hasOne(Image::class, 'id', 'image_id');

@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Artisan;
 
 trait CreatesApplication
 {
-    protected static $setUpRun = false;
+    protected static bool $setUpRun = false;
 
     /**
      * Creates the application.

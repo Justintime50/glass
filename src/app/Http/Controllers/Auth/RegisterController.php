@@ -40,6 +40,8 @@ class RegisterController extends Controller
 
     /**
      * Get a validator for an incoming registration request.
+     *
+     * @param array<string, mixed> $data
      */
     protected function validator(array $data): ValidatorContract
     {
@@ -58,6 +60,8 @@ class RegisterController extends Controller
 
     /**
      * Create a new user instance after a valid registration.
+     *
+     * @param array<string, mixed> $data
      */
     protected function create(array $data): User
     {

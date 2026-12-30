@@ -2,9 +2,9 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 
 class Admin
 {
@@ -13,7 +13,8 @@ class Admin
      */
     public function handle(Request $request, Closure $next): mixed
     {
-        if (!request()->user() || Auth::user()->role != 1) {
+        $user = $request->user();
+        if (!$user instanceof User || $user->role != 1) {
             session()->flash('error', 'Access denied.');
             return redirect()->back();
         }

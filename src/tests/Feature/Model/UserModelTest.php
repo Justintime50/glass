@@ -16,7 +16,7 @@ class UserModelTest extends TestCase
      */
     public function testUserRelationships(): void
     {
-        $user = User::find(1);
+        $user = User::findOrFail(1);
         $image = Image::factory()->create();
         $user->image_id = $image->id;
 

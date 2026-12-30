@@ -12,6 +12,8 @@ class RssFeedControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static RssFeedController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new RssFeedController();
@@ -27,7 +29,9 @@ class RssFeedControllerTest extends TestCase
         $request = Request::create('/feed', 'GET');
         $response = self::$controller->getFeed($request);
 
-        $xml = simplexml_load_string($response->getContent());
+        $content = $response->getContent();
+        $this->assertIsString($content);
+        $xml = simplexml_load_string($content);
         $this->assertInstanceOf(\SimpleXMLElement::class, $xml);
     }
 }

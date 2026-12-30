@@ -39,7 +39,7 @@ class AdminController extends Controller
             'theme'       => 'required|integer',
         ]);
 
-        $settings = Setting::first();
+        $settings = Setting::firstOrFail();
         $settings->title = $request->input('title');
         $settings->comments = $request->input('comments');
         $settings->theme = $request->input('theme');
@@ -59,7 +59,7 @@ class AdminController extends Controller
             'role'  => 'required|integer',
         ]);
 
-        $settings = User::find($id);
+        $settings = User::findOrFail($id);
         $settings->role = $request->input('role');
 
         $settings->save();

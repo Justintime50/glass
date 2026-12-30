@@ -14,10 +14,10 @@ use Illuminate\Support\Facades\Storage;
 
 class ImageController extends Controller
 {
-    public static $defaultBannerImage = 'pics/banner.jpg';
-    public static $postImagesSubdirectory = 'posts';
-    public static $avatarImagesSubdirectory = 'avatars';
-    public static $imagesDir = 'images';
+    public static string $defaultBannerImage = 'pics/banner.jpg';
+    public static string $postImagesSubdirectory = 'posts';
+    public static string $avatarImagesSubdirectory = 'avatars';
+    public static string $imagesDir = 'images';
 
     /**
      * Show the image gallery.
@@ -44,6 +44,9 @@ class ImageController extends Controller
 
         try {
             $file = $request->file('image');
+            if (!$file instanceof UploadedFile) {
+                throw new Exception('No image file provided.');
+            }
             $filename = self::sanitizeImageFilename($file);
             $subdirectory = self::$postImagesSubdirectory;
             $imageContents = ImageFacade::fromUpload($file)->toBytes();
@@ -56,7 +59,9 @@ class ImageController extends Controller
                 Storage::disk('s3')->put($s3Path, $imageContents);
             } else {
                 $localPath = self::getImagePublicPath($subdirectory, $filename);
-                file_put_contents($localPath, $imageContents);
+                if ($localPath !== null) {
+                    file_put_contents($localPath, $imageContents);
+                }
             }
 
             $image = new Image();
@@ -93,7 +98,9 @@ class ImageController extends Controller
                 Storage::disk('s3')->delete($s3Path);
             } else {
                 $localPath = self::getImagePublicPath($image->subdirectory, $image->filename);
-                unlink($localPath);
+                if ($localPath !== null) {
+                    unlink($localPath);
+                }
             }
 
             $image->delete();
@@ -107,10 +114,8 @@ class ImageController extends Controller
 
     /**
      * Sanitizes an image filename.
-     *
-     * @param \Illuminate\Http\UploadedFile|\Illuminate\Http\UploadedFile[]|array|null $file
      */
-    public static function sanitizeImageFilename(UploadedFile|array|null $file): string
+    public static function sanitizeImageFilename(UploadedFile $file): string
     {
         $filename = preg_replace('/[^A-Za-z0-9\-\_]/', '', $file->getClientOriginalName());
         $fileExtension = $file->getClientOriginalExtension();

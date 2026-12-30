@@ -16,6 +16,8 @@ class UserControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static UserController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new UserController();
@@ -26,8 +28,7 @@ class UserControllerTest extends TestCase
      */
     public function testShowProfile(): void
     {
-        $request = Request::create('/profile', 'GET');
-        self::$controller->showProfile($request);
+        self::$controller->showProfile();
 
         $this->expectNotToPerformAssertions();
     }
@@ -37,7 +38,7 @@ class UserControllerTest extends TestCase
      */
     public function testUpdate(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
         Post::factory()->create();
 
@@ -48,7 +49,7 @@ class UserControllerTest extends TestCase
         $response = self::$controller->update($request);
 
         $this->assertDatabaseHas('users', ['name' => 'updated name']);
-        $this->assertEquals('Profile updated.', $response->getSession()->get('message'));
+        $this->assertEquals('Profile updated.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -57,7 +58,7 @@ class UserControllerTest extends TestCase
      */
     public function testUpdatePassword(): void
     {
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
 
         $password = 'new_password';
@@ -68,10 +69,10 @@ class UserControllerTest extends TestCase
         ]);
         $response = self::$controller->updatePassword($request);
 
-        $user = User::find($authedUser->id);
+        $user = User::findOrFail($authedUser->id);
 
         $this->assertTrue(Hash::check($password, $user->password));
-        $this->assertEquals('Your password was updated successfully.', $response->getSession()->get('message'));
+        $this->assertEquals('Your password was updated successfully.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -82,7 +83,7 @@ class UserControllerTest extends TestCase
     {
         Storage::fake('local');
 
-        $authedUser = User::find(1);
+        $authedUser = User::findOrFail(1);
         $this->actingAs($authedUser);
 
         $request = Request::create('/update-profile-pic', 'POST', [], [], [
@@ -90,7 +91,7 @@ class UserControllerTest extends TestCase
         ]);
         $response = self::$controller->updateProfilePic($request);
 
-        $this->assertEquals('Avatar updated successfully.', $response->getSession()->get('message'));
+        $this->assertEquals('Avatar updated successfully.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -99,13 +100,13 @@ class UserControllerTest extends TestCase
      */
     public function testDelete(): void
     {
-        $user = User::find(1);
+        $user = User::findOrFail(1);
 
         $request = Request::create("/users/$user->id", 'DELETE');
         $response = self::$controller->delete($request, $user->id);
 
         $this->assertSoftDeleted('users', ['id' => 1]);
-        $this->assertEquals('User deleted.', $response->getSession()->get('message'));
+        $this->assertEquals('User deleted.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 }

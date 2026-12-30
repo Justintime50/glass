@@ -14,6 +14,8 @@ class AdminControllerTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected static AdminController $controller;
+
     public static function setUpBeforeClass(): void
     {
         self::$controller = new AdminController();
@@ -53,7 +55,7 @@ class AdminControllerTest extends TestCase
         $this->assertDatabaseHas('settings', ['title' => 'new title']);
         $this->assertDatabaseHas('settings', ['comments' => 0]);
         $this->assertDatabaseHas('settings', ['theme' => 2]);
-        $this->assertEquals('Settings updated.', $response->getSession()->get('message'));
+        $this->assertEquals('Settings updated.', $response->getSession()?->get('message'));
         $this->assertEquals(302, $response->getStatusCode());
     }
 
@@ -63,7 +65,7 @@ class AdminControllerTest extends TestCase
     public function testUpdateUserRole(): void
     {
         $user = User::factory()->create(['role' => 2]);
-        $this->actingAs(User::find(1));
+        $this->actingAs(User::findOrFail(1));
 
         $response = $this->patch('/users/' . $user->id . '/role', [
             'role' => 3,
