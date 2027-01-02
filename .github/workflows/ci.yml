@@ -6,11 +6,15 @@ on:
       - main
   pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-php@v1
+      - uses: justintime50/composite-actions/bootstrap-php@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           php-version: '8.6'
       - name: Setup Docker container
@@ -21,24 +25,28 @@ jobs:
   lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-php@v1
+      - uses: justintime50/composite-actions/bootstrap-php@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           php-version: '8.6'
       - name: Lint project
         run: |
           cd src
           just install lint
+      - name: Run dependency audit
+        run: |
+          cd src
+          just audit
   coverage:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: justintime50/composite-actions/bootstrap-php@v1
+      - uses: justintime50/composite-actions/bootstrap-php@3f9ad263b0f4b679f85015f7abff125bcbd36c2d # v0.9.0
         with:
           php-version: '8.6'
       - name: Generate coverage report
         run: |
           cd src
           just install coverage
-      - uses: codecov/codecov-action@v7
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
