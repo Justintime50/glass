@@ -96,3 +96,8 @@ shell-db:
 # Tests the project
 test:
     ./{{PHP_BIN}}/phpunit
+
+# Audits dependencies for known vulnerabilities
+audit:
+    composer audit --no-interaction
+    npm audit --audit-level=high
